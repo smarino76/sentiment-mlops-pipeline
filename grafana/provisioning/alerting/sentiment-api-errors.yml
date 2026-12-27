@@ -1,0 +1,94 @@
+apiVersion: 1
+groups:
+    - orgId: 1
+      name: sentiment-api
+      folder: Sentiment API
+      interval: 1m
+      rules:
+        - uid: cg8kx971ww0sgb
+          title: ' Sentiment API errors'
+          condition: C
+          data:
+            - refId: A
+              relativeTimeRange:
+                from: 600
+                to: 0
+              datasourceUid: fg8kcmiq2qpz4f
+              model:
+                columns:
+                    - selector: 'timestamp '
+                      text: 'timestamp '
+                      type: timestamp
+                    - selector: errors
+                      text: Errors
+                      type: number
+                filters: []
+                format: timeseries
+                global_query_id: ""
+                intervalMs: 1000
+                maxDataPoints: 43200
+                parser: backend
+                refId: A
+                root_selector: ""
+                source: url
+                type: csv
+                url: http://api:8000/metrics-latest.csv
+                url_options:
+                    data: ""
+                    method: GET
+            - refId: B
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params: []
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params: []
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: A
+                intervalMs: 1000
+                maxDataPoints: 43200
+                reducer: last
+                refId: B
+                type: reduce
+            - refId: C
+              queryType: expression
+              datasourceUid: __expr__
+              model:
+                conditions:
+                    - evaluator:
+                        params:
+                            - 0
+                        type: gt
+                      operator:
+                        type: and
+                      query:
+                        params:
+                            - C
+                      reducer:
+                        params: []
+                        type: last
+                      type: query
+                datasource:
+                    type: __expr__
+                    uid: __expr__
+                expression: B
+                intervalMs: 1000
+                maxDataPoints: 43200
+                refId: C
+                type: threshold
+          noDataState: NoData
+          execErrState: Error
+          isPaused: false
+          notification_settings:
+            receiver: empty
