@@ -1,8 +1,15 @@
+import os
+
 from transformers import pipeline
+
+MODEL_NAME = os.getenv(
+    "MODEL_NAME",
+    "cardiffnlp/twitter-roberta-base-sentiment-latest",
+)
 
 classificatore = pipeline(
     "sentiment-analysis",
-    model="cardiffnlp/twitter-roberta-base-sentiment-latest",
+    model=MODEL_NAME,
 )
 
 
