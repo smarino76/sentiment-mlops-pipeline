@@ -7,6 +7,7 @@ from fastapi.responses import Response
 from app.metrics import (
     leggi_metriche_csv,
     leggi_riepilogo_csv,
+    leggi_ultimo_riepilogo_csv,
     registra_metrica,
 )
 from app.model import predici
@@ -83,4 +84,11 @@ def metriche_csv():
 def riepilogo_metriche_csv():
     return Response(
         content=leggi_riepilogo_csv(), media_type="text/csv"
+    )
+
+
+@app.get("/metrics-latest.csv")
+def ultimo_riepilogo_metriche_csv():
+    return Response(
+        content=leggi_ultimo_riepilogo_csv(), media_type="text/csv"
     )

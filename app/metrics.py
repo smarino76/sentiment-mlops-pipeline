@@ -184,3 +184,11 @@ def leggi_riepilogo_csv() -> str:
         )
 
     return output.getvalue()
+
+
+def leggi_ultimo_riepilogo_csv() -> str:
+    """Restituisce solo l'ultimo minuto del riepilogo in formato CSV."""
+    righe = leggi_riepilogo_csv().strip().splitlines()
+    if len(righe) <= 1:
+        return righe[0] + "\n" if righe else ""
+    return righe[0] + "\n" + righe[-1] + "\n"

@@ -44,3 +44,20 @@ def test_predict_non_valido_registra_errore():
     assert riepilogo[0]["requests"] == "1"
     assert riepilogo[0]["errors"] == "1"
     assert riepilogo[0]["error_rate"] == "1.0"
+
+
+def test_metrics_latest_restituisce_ultimo_minuto():
+    client.post(
+        "/predict",
+        json={"text": "I love this product, it works great!"},
+    )
+    client.post("/predict", json={})
+
+    ultimo = list(
+        DictReader(
+            StringIO(client.get("/metrics-latest.csv").text)
+        )
+    )
+    assert len(ultimo) == 1
+    assert ultimo[0]["requests"] == "2"
+    assert ultimo[0]["errors"] == "1"
