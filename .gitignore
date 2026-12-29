@@ -223,3 +223,5 @@ __marimo__/
 .streamlit/secrets.toml
 
 data/metrics.csv
+data/collected/
+data/evaluation_report.json
