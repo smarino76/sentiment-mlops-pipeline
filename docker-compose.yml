@@ -27,6 +27,30 @@ services:
       - api
     restart: unless-stopped
 
+  airflow:
+    image: apache/airflow:2.10.5
+    container_name: airflow
+    profiles:
+      - airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW__WEBSERVER__WORKERS=1
+      - AIRFLOW__WEBSERVER__WORKER_TIMEOUT=300
+      - SENTIMENT_API_URL=http://api:8000
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/airflow/data
+      - airflow-data:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      - api
+    restart: unless-stopped
+
 volumes:
   metrics-data:
   grafana-storage:
+  airflow-data:
